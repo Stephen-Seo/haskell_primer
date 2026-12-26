@@ -1,6 +1,10 @@
+SOURCES := \
+	Fibonacci.hs \
+	main.hs
+
 all: main
 
-main: Fibonacci.hs main.hs
+main: ${SOURCES}
 	ghc --make main.hs
 
 .PHONY: clean
