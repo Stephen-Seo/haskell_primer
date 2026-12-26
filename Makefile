@@ -5,7 +5,7 @@ SOURCES := \
 all: main
 
 main: ${SOURCES}
-	ghc --make main.hs
+	ghc --make main.hs -fforce-recomp
 
 .PHONY: clean
 
