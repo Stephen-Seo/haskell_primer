@@ -2,10 +2,15 @@ SOURCES := \
 	Fibonacci.hs \
 	main.hs
 
+OBJECTS := $(patsubst %.hs,%.o,${SOURCES})
+
 all: main
 
-main: ${SOURCES}
-	ghc --make main.hs -fforce-recomp
+main: ${OBJECTS}
+	ghc -o main $^
+
+%.o: %.hs
+	ghc -c -O -o $@ $<
 
 .PHONY: clean
 
