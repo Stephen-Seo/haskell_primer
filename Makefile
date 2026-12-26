@@ -1,6 +1,6 @@
 all: main
 
-main:
+main: Fibonacci.hs main.hs
 	ghc --make main.hs
 
 .PHONY: clean
